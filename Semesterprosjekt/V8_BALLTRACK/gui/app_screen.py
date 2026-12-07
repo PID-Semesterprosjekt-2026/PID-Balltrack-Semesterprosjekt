@@ -40,8 +40,9 @@ class BalltrackApp:
 
     def _configure_root(self):
         self.root.title("Balltrack V8")
-        self.root.geometry("1200x750")
-        self.root.minsize(1000, 650)
+        w = self.root.winfo_screenwidth()
+        h = self.root.winfo_screenheight()
+        self.root.geometry(f"{w}x{h - 40}")  # trekker fra ca. tittellinje/panel
 
     def _build_layout(self):
         main = tk.Frame(self.root)

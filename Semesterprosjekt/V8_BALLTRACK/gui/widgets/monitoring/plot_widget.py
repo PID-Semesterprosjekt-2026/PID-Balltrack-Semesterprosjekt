@@ -92,19 +92,14 @@ class PlotWidget(ttk.LabelFrame, BaseWidget):
     # PLOTTING – MATPLOTLIB
     # ---------------------------------------------------------
     def _build_plot(self):
-        screen_h = self.winfo_screenheight()
-        screen_w = self.winfo_screenwidth()
-        scale = min(2.0, screen_h / 750, screen_w / 1200)
-    
-        self.fig = Figure(figsize=(6 * scale, 3 * scale), dpi=100)
+        self.fig = Figure(figsize=(6, 3), dpi=100)
 
-        # Gi plass for legend (litt smalere på små skjermer)
-        self.fig.subplots_adjust(right=0.82 if scale >= 1.0 else 0.78)
+        # Gi plass for legend
+        self.fig.subplots_adjust(right=0.82)
 
         self.ax = self.fig.add_subplot(111)
-        self.ax.set_ylabel("Verdi", fontsize=max(7, int(10 * scale)))
-        self.ax.set_xlabel("Tid (sek)", fontsize=max(7, int(10 * scale)))
-        self.ax.tick_params(labelsize=max(6, int(8 * scale)))
+        self.ax.set_ylabel("Verdi")
+        self.ax.set_xlabel("Tid (sek)")
 
         # Kurver
         self.line_sp,     = self.ax.plot([], [], color="#D32F2F", label="Setpoint")
@@ -115,7 +110,7 @@ class PlotWidget(ttk.LabelFrame, BaseWidget):
         self.line_u_d,    = self.ax.plot([], [], color="#9C27B0", label="u_D")
 
         # Fast legend på høyre side
-        self.ax.legend(loc="center left", bbox_to_anchor=(1, 0.5), fontsize=max(6, int(9 * scale)))
+        self.ax.legend(loc="center left", bbox_to_anchor=(1, 0.5))
 
         self.canvas = FigureCanvasTkAgg(self.fig, master=self)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)

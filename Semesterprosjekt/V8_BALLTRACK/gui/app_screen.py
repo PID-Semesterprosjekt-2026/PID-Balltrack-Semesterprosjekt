@@ -98,7 +98,7 @@ class BalltrackApp:
         self.servo.grid(row=0, column=0, sticky="ew", padx=6, pady=6)
         self.notebook.add(page_servo, text="Servo")
 
-        # Fane 4: Logg
+        # Fane 5: Logg
         page_log = tk.Frame(self.notebook)
         self.log = LogWidget(page_log)
         self.log.pack(fill="both", expand=True, padx=4, pady=4)
@@ -107,6 +107,10 @@ class BalltrackApp:
         # Footer alltid synlig nederst
         self.footer = FooterWidget(main)
         self.footer.pack(fill="x", padx=8, pady=6)
+        
+    def _start_regulation(self):
+        if hasattr(self.tags, "start"):
+            self.tags.start()
 
     def _bind_widgets(self):
         for w in (self.setpoint, self.pid, self.control, self.servo, self.visual, self.plot, self.log, self.footer):

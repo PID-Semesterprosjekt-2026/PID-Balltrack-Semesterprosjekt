@@ -62,6 +62,9 @@ class BalltrackApp:
 
         self.btn_start = ttk.Button(frame_start, text="Start regulering", command=self._start_regulation)
         self.btn_start.pack(padx=8, pady=6)
+        
+        self.btn_stop = ttk.Button(frame_start, text="Stopp regulering", command=self._stop_regulation)
+        self.btn_stop.pack(side="left", padx=(0, 8), pady=6)
 
         # Fane-meny: hver side får full plass
         self.notebook = ttk.Notebook(main)
@@ -85,9 +88,6 @@ class BalltrackApp:
 
         self.pid = PIDWidget(page_ctrl)
         self.pid.grid(row=0, column=0, sticky="ew", padx=6, pady=6)
-
-        self.control = ControlWidget(page_ctrl)
-        self.control.grid(row=1, column=0, sticky="ew", padx=6, pady=6)
         self.notebook.add(page_ctrl, text="Kontroll")
 
         # Fane 4: Servo
@@ -111,9 +111,13 @@ class BalltrackApp:
     def _start_regulation(self):
         if hasattr(self.tags, "start"):
             self.tags.start()
+            
+    def _stop_regulation(self):
+        if hasattr(self.tags, "stop"):
+            self.tags.stop()
 
     def _bind_widgets(self):
-        for w in (self.setpoint, self.pid, self.control, self.servo, self.visual, self.plot, self.log, self.footer):
+        for w in (self.setpoint, self.pid, self.servo, self.visual, self.plot, self.log, self.footer):
             if hasattr(w, "bind"):
                 w.bind(self.tags)
 

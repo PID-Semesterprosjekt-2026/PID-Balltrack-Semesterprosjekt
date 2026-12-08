@@ -69,7 +69,7 @@ class BalltrackApp:
         self.plot.pack(fill="both", expand=True)
         self.notebook.add(page_plot, text="Plot")
 
-        # Fane 3: Kontroll (PID + control + servo)
+        # Fane 3: Kontroll (PID + control)
         page_ctrl = tk.Frame(self.notebook)
         page_ctrl.columnconfigure(0, weight=1)
 
@@ -78,10 +78,15 @@ class BalltrackApp:
 
         self.control = ControlWidget(page_ctrl)
         self.control.grid(row=1, column=0, sticky="ew", padx=6, pady=6)
-
-        self.servo = ServoWidget(page_ctrl)
-        self.servo.grid(row=2, column=0, sticky="ew", padx=6, pady=6)
         self.notebook.add(page_ctrl, text="Kontroll")
+
+        # Fane 4: Servo
+        page_servo = tk.Frame(self.notebook)
+        page_servo.columnconfigure(0, weight=1)
+        
+        self.servo = ServoWidget(page_servo)
+        self.servo.grid(row=0, column=0, sticky="ew", padx=6, pady=6)
+        self.notebook.add(page_servo, text="Servo")
 
         # Fane 4: Logg
         page_log = tk.Frame(self.notebook)

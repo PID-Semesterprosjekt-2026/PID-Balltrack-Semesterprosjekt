@@ -51,17 +51,20 @@ class BalltrackApp:
 
         # Setpoint alltid synlig øverst
         # Topp-rad: setpoint til venstre, start-knapp og stoppknapp til høyre
+        # Topp-rad: setpoint til venstre, start/stopp til høyre
         top = tk.Frame(main)
         top.pack(fill="x", padx=8, pady=6)
+        top.columnconfigure(0, weight=1)
+        top.columnconfigure(1, weight=0)
 
         self.setpoint = SetpointWidget(top)
-        self.setpoint.pack(side="left", fill="x", expand=True, padx=(0, 4))
+        self.setpoint.grid(row=0, column=0, sticky="ew", padx=(0, 4))
 
         frame_start = ttk.LabelFrame(top, text="Regulering")
-        frame_start.pack(side="right", padx=(4, 0))
+        frame_start.grid(row=0, column=1, sticky="e", padx=(4, 0))
 
         self.btn_start = ttk.Button(frame_start, text="Start regulering", command=self._start_regulation)
-        self.btn_start.pack(padx=8, pady=6)
+        self.btn_start.pack(side="left", padx=8, pady=6)
         
         self.btn_stop = ttk.Button(frame_start, text="Stopp regulering", command=self._stop_regulation)
         self.btn_stop.pack(side="left", padx=(8), pady=6)

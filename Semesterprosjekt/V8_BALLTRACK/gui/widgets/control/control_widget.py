@@ -72,15 +72,11 @@ class ControlWidget(ttk.LabelFrame, BaseWidget):
     # ---------------------------------------------------------
     def _build_ui(self):
         """Minimal Start/Stop-modul."""
-
-        self.btn_start = ttk.Button(self, text="Start regulering", command=self._start)
+        
         self.btn_stop = ttk.Button(self, text="Stopp regulering", command=self._stop)
-
-        self.btn_start.grid(row=0, column=0, padx=5, pady=5, sticky="ew")
-        self.btn_stop.grid(row=0, column=1, padx=5, pady=5, sticky="ew")
+        self.btn_stop.grid(row=0, column=0, padx=5, pady=5, sticky="ew")
 
         self.columnconfigure(0, weight=1)
-        self.columnconfigure(1, weight=1)
 
     # ---------------------------------------------------------
     def bind(self, controller):

@@ -50,7 +50,7 @@ class BalltrackApp:
         main.pack(fill="both", expand=True)
 
         # Setpoint alltid synlig øverst
-        # Topp-rad: setpoint til venstre, start-knapp til høyre
+        # Topp-rad: setpoint til venstre, start-knapp og stoppknapp til høyre
         top = tk.Frame(main)
         top.pack(fill="x", padx=8, pady=6)
 
@@ -64,7 +64,7 @@ class BalltrackApp:
         self.btn_start.pack(padx=8, pady=6)
         
         self.btn_stop = ttk.Button(frame_start, text="Stopp regulering", command=self._stop_regulation)
-        self.btn_stop.pack(side="left", padx=(0, 8), pady=6)
+        self.btn_stop.pack(side="left", padx=(8), pady=6)
 
         # Fane-meny: hver side får full plass
         self.notebook = ttk.Notebook(main)

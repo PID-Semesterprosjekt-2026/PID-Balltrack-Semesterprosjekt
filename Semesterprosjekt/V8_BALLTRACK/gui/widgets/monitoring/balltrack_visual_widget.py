@@ -26,14 +26,8 @@ class BalltrackVisualWidget(ttk.LabelFrame, BaseWidget):
         ttk.LabelFrame.__init__(self, parent, text="Balltrack")
         BaseWidget.__init__(self)
 
-        screen_h = parent.winfo_screenheight()
-        screen_w = parent.winfo_screenwidth()
-        scale = min(2.0, screen_h / 750, screen_w / 1200)
-
-        self.canvas_height = max(50, int(120 * scale))
-        self.ball_radius = max(5, int(10 * scale))
-        self.margin = max(8, int(20 * scale))
-        self.pad = max(4, int(10 * scale))
+        self.canvas_height = 120
+        self.ball_radius = 10
         self._last_pos = 0.5
 
         self._build_ui()
@@ -46,19 +40,19 @@ class BalltrackVisualWidget(ttk.LabelFrame, BaseWidget):
             highlightthickness=1,
             highlightbackground="#cccccc"
         )
-        self.canvas.pack(fill="both", expand=True, padx=self.pad, pady=self.pad)
+        self.canvas.pack(fill="both", expand=True, padx=10, pady=10)
 
         self.canvas.bind("<Configure>", self._redraw)
         self._redraw()
 
     def _redraw(self, event=None):
         width = self.canvas.winfo_width()
-        height = self.canvas.winfo_height()
+        height = self.canvas_height
 
         self.canvas.delete("all")
 
-        self.x_min = self.margin
-        self.x_max = max(self.x_min + 20, width - self.margin)
+        self.x_min = 20
+        self.x_max = max(40, width - 20)
         self.track_y = height // 2
 
         self.canvas.create_line(

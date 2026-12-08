@@ -1,5 +1,6 @@
 # app_screen.py
 import tkinter as tk
+from tkinter import ttk
 import time
 
 from V8_BALLTRACK.gui.widgets.control.setpoint_widget import SetpointWidget
@@ -48,56 +49,47 @@ class BalltrackApp:
         main = tk.Frame(self.root)
         main.pack(fill="both", expand=True)
 
-        # -------------------------------------------------
-        # TOPP: Setpoint + Visual (full bredde)
-        # -------------------------------------------------
+        # Setpoint alltid synlig øverst
         self.setpoint = SetpointWidget(main)
         self.setpoint.pack(fill="x", padx=8, pady=6)
 
-        self.visual = BalltrackVisualWidget(main)
-        self.visual.pack(fill="x", padx=8, pady=6)
+        # Fane-meny: hver side får full plass
+        self.notebook = ttk.Notebook(main)
+        self.notebook.pack(fill="both", expand=True, padx=8, pady=6)
 
-        # -------------------------------------------------
-        # MIDT: 2-kolonne layout (venstre + senter)
-        # -------------------------------------------------
-        mid = tk.Frame(main)
-        mid.pack(fill="both", expand=True)
+        # Fane 1: Balltrack-visualisering
+        page_visual = tk.Frame(self.notebook)
+        self.visual = BalltrackVisualWidget(page_visual)
+        self.visual.pack(fill="both", expand=True, padx=4, pady=4)
+        self.notebook.add(page_visual, text="Balltrack")
 
-        mid.columnconfigure(0, weight=0, minsize=300)
-        mid.columnconfigure(1, weight=1)
-        mid.rowconfigure(0, weight=1)
-
-
-        # ---- VENSTRE (kontrollpanel) ----
-        left = tk.Frame(mid, width=250)
-        left.grid(row=0, column=0, sticky="ns", padx=8, pady=6)
-        left.grid_propagate(False)
-
-        left.columnconfigure(0, weight=1)
-        left.rowconfigure(3, weight=1)
-
-        self.pid = PIDWidget(left)
-        self.pid.grid(row=0, column=0, sticky="ew", pady=6)
-
-        self.control = ControlWidget(left)
-        self.control.grid(row=1, column=0, sticky="ew", pady=6)
-
-        self.servo = ServoWidget(left)
-        self.servo.grid(row=2, column=0, sticky="ew", pady=6)
-
-        self.log = LogWidget(left)
-        self.log.grid(row=3, column=0, sticky="nsew", pady=6)
-
-        # ---- SENTER (visualisering / plot) ----
-        center = tk.Frame(mid)
-        center.grid(row=0, column=1, sticky="nsew", padx=8, pady=6)
-
-        self.plot = PlotWidget(center)
+        # Fane 2: Plot
+        page_plot = tk.Frame(self.notebook)
+        self.plot = PlotWidget(page_plot)
         self.plot.pack(fill="both", expand=True)
+        self.notebook.add(page_plot, text="Plot")
 
-        # -------------------------------------------------
-        # FOOTER
-        # -------------------------------------------------
+        # Fane 3: Kontroll (PID + control + servo)
+        page_ctrl = tk.Frame(self.notebook)
+        page_ctrl.columnconfigure(0, weight=1)
+
+        self.pid = PIDWidget(page_ctrl)
+        self.pid.grid(row=0, column=0, sticky="ew", padx=6, pady=6)
+
+        self.control = ControlWidget(page_ctrl)
+        self.control.grid(row=1, column=0, sticky="ew", padx=6, pady=6)
+
+        self.servo = ServoWidget(page_ctrl)
+        self.servo.grid(row=2, column=0, sticky="ew", padx=6, pady=6)
+        self.notebook.add(page_ctrl, text="Kontroll")
+
+        # Fane 4: Logg
+        page_log = tk.Frame(self.notebook)
+        self.log = LogWidget(page_log)
+        self.log.pack(fill="both", expand=True, padx=4, pady=4)
+        self.notebook.add(page_log, text="Log")
+
+        # Footer alltid synlig nederst
         self.footer = FooterWidget(main)
         self.footer.pack(fill="x", padx=8, pady=6)
 

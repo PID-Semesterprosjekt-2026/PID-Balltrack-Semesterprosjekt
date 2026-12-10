@@ -112,12 +112,18 @@ class BalltrackApp:
         self.footer.pack(fill="x", padx=8, pady=6)
         
     def _start_regulation(self):
+        print("[APP] Start-knapp trykket")
         if hasattr(self.tags, "start"):
             self.tags.start()
-            
+        else:
+            print("[APP] tags har ingen start()-metode")
+
     def _stop_regulation(self):
+        print("[APP] Stopp-knapp trykket")
         if hasattr(self.tags, "stop"):
             self.tags.stop()
+        else:
+            print("[APP] tags har ingen stop()-metode")
 
     def _bind_widgets(self):
         for w in (self.setpoint, self.pid, self.servo, self.visual, self.plot, self.log, self.footer):

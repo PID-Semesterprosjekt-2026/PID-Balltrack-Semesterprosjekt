@@ -76,7 +76,7 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y git bash
 
 # Clone repository
-git clone https://github.com/Nordlendingen-og-de-andre-fra-Sor/PID-Balltrack-Semesterprosjekt
+git clone https://github.com/PID-Semesterprosjekt-2026/PID-Balltrack-Semesterprosjekt/tree/main
 
 # Enter project directory
 cd PID-Balltrack-Semesterprosjekt/Semesterprosjekt

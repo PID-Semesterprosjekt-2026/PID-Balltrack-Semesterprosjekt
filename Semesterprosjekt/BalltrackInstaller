@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ============================================================
-# BalltrackInstaller (V8)
+# BalltrackInstaller (V9)
 # ------------------------------------------------------------
 # ÉNGANGS installasjon på Raspberry Pi OS (Bookworm):
 #
@@ -160,7 +160,7 @@ cat > "$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Balltrack
-Comment=Balltrack reguleringssystem (V8)
+Comment=Balltrack reguleringssystem (V9)
 Exec=$PROJECT_DIR/Balltrack
 Path=$PROJECT_DIR
 Terminal=false

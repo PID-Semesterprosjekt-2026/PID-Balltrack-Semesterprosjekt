@@ -1,7 +1,7 @@
-# Raspberry Pi og terminal (V8 BallTrack)
+# Raspberry Pi og terminal (V9 BallTrack)
 
 Dette kapittelet beskriver bruk av Raspberry Pi som kjøremiljø for BallTrack-
-prosjektet basert på V8 BallTrack-filene. Fokus er på praktisk kjøring via
+prosjektet basert på V9 BallTrack-filene. Fokus er på praktisk kjøring via
 terminal, samt erfaringer og begrensninger observert i prosjektets sluttfase.
 
 ---
@@ -17,13 +17,13 @@ bruk av ekstern PC eller utviklingsmiljø.
 
 ---
 
-## Filstruktur (V8)
-V8 BallTrack-versjonen består av et samlet sett filer for regulering, GUI og
+## Filstruktur (V9)
+V9 BallTrack-versjonen består av et samlet sett filer for regulering, GUI og
 hardwarekommunikasjon. Filene er strukturert slik at prosjektet kan startes
 direkte fra terminal.
 
 De viktigste filen i denne sammenhengen er:
-- V8 BallTrack Python-filer – inneholder PID-logikk, GUI og I/O-håndtering
+- V9 BallTrack Python-filer – inneholder PID-logikk, GUI og I/O-håndtering
 
 ---
 

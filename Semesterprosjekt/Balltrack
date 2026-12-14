@@ -17,7 +17,7 @@ cd "$PROJECT_DIR"
 
 VENV_DIR=".venv"
 REQ_FILE="requirements.txt"
-MODULE_START="V8_BALLTRACK.main"
+MODULE_START="V9_BALLTRACK.main"
 
 log() { echo "[Balltrack] $*"; }
 warn() { echo "[Balltrack][WARN] $*" >&2; }
